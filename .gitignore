@@ -1,1 +1,8 @@
 *.bag
+
+
+## .vscode settings, which are auto generated due to the CMake file in RPCN_Part_B
+.vscode/settings.json
+
+# Data folders
+data/
