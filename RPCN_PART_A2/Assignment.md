@@ -27,6 +27,10 @@ Part A2
 5. Compare results by integrating without calibration.
 6. Discuss.
 
+### Batch IMU extraction
+
+With `roscore` running in another container terminal, run `/usr/local/bin/extract_imu_data.sh`. It plays each bag under `backpack/bagfiles/`, records `/imu/data` as CSV, and writes each result to the matching group folder under `RPCN_PART_A2/data/` on the host. The A2 container must be started with `run_docker.sh` for the data mount to be available.
+
 ## PPD
 
 This section concerns only MROB students (with ASAI or HSAI specialization). No additional requirements beyond `exercise#A1`.

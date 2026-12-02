@@ -9,10 +9,9 @@
 
 # This line installs ubuntu focal fossa with ROS noetic and perception packages
 FROM ros:noetic-perception-focal
-RUN sudo apt-get update --fix-missing
 
 # some essentials
-RUN apt-get -y install dialog apt-utils vim sudo wget usbutils nano curl git
+RUN apt-get update && apt-get install -y dialog apt-utils vim sudo wget usbutils nano curl git
 RUN apt-get -y install libgtkmm-2.4-1v5 libglademm-2.4-1v5 libglade2-0 libgtkglextmm-x11-1.2-dev libgtkmm-2.4-dev libglademm-2.4-dev libglade2-dev libgtkglextmm-x11-1.2-0v5 libgtkglext1-dev  libglibmm-2.4-dev libpangomm-1.4-dev libsigc++-2.0-dev libgtkglext1 libpangox-1.0-dev libxmu-dev libpangox-1.0-0 libatkmm-1.6-dev libcairomm-1.0-dev libpangox-1.0-0 libxmu-headers 
 
 # sensor drivers and rviz
