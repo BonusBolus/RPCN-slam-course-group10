@@ -48,23 +48,23 @@ options = {
 
 MAP_BUILDER.use_trajectory_builder_2d = true		-- Use trajectory builder in 2D (not 3D)
 TRAJECTORY_BUILDER_2D.min_range = 0.06			-- Min range of LIDAR
-TRAJECTORY_BUILDER_2D.max_range = 6. 			-- Update this value with the correct one, find hokuyo UTX-30 specs
-TRAJECTORY_BUILDER_2D.missing_data_ray_length = 8.5	-- Match this with the new value above
+TRAJECTORY_BUILDER_2D.max_range = 15. 			-- Update this value with the correct one, find hokuyo UTX-30 specs
+TRAJECTORY_BUILDER_2D.missing_data_ray_length = 16.0	-- Match this with the new value above
 TRAJECTORY_BUILDER_2D.use_imu_data = false		-- Change this to true to use the IMU data
 TRAJECTORY_BUILDER_2D.use_online_correlative_scan_matching = false     -- False to use CERES scan matching
-TRAJECTORY_BUILDER_2D.motion_filter.max_angle_radians = math.rad(0.2)	-- after how much motion a new frame is added to the submap
-TRAJECTORY_BUILDER_2D.motion_filter.max_distance_meters = 0.3
-TRAJECTORY_BUILDER_2D.submaps.num_range_data = 200	-- How many scans in one submap, must not be too large or too small
-POSE_GRAPH.optimize_every_n_nodes = 1000 		-- Decrease this value to perform the global optimization more frequently
+TRAJECTORY_BUILDER_2D.motion_filter.max_angle_radians = math.rad(1)	-- after how much motion a new frame is added to the submap
+TRAJECTORY_BUILDER_2D.motion_filter.max_distance_meters = 0.2
+TRAJECTORY_BUILDER_2D.submaps.num_range_data = 50	-- How many scans in one submap, must not be too large or too small
+POSE_GRAPH.optimize_every_n_nodes = 50 		-- Decrease this value to perform the global optimization more frequently
 
 
 -- Additional arguments that may be used (check the values first):
--- TRAJECTORY_BUILDER_2D.ceres_scan_matcher.occupied_space_weight = 10
--- TRAJECTORY_BUILDER_2D.ceres_scan_matcher.translation_weight = 10
--- TRAJECTORY_BUILDER_2D.ceres_scan_matcher.rotation_weight = 50                -- prioritize rotational alignment over translational alignment
+TRAJECTORY_BUILDER_2D.ceres_scan_matcher.occupied_space_weight = 10
+TRAJECTORY_BUILDER_2D.ceres_scan_matcher.translation_weight = 10
+TRAJECTORY_BUILDER_2D.ceres_scan_matcher.rotation_weight = 40                -- prioritize rotational alignment over translational alignment
 -- TRAJECTORY_BUILDER_2D.ceres_scan_matcher.ceres_solver_options.max_num_iterations = 1000
--- POSE_GRAPH.optimization_problem.rotation_weight = 1e5        -- Increase to allow for sharper rotations
--- POSE_GRAPH.constraint_builder.min_score = 0.55
--- POSE_GRAPH.constraint_builder.global_localization_min_score = 0.6
+POSE_GRAPH.optimization_problem.rotation_weight = 1e4        -- Increase to allow for sharper rotations
+POSE_GRAPH.constraint_builder.min_score = 0.55
+POSE_GRAPH.constraint_builder.global_localization_min_score = 0.6
 
 return options

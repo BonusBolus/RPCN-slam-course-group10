@@ -4,7 +4,7 @@ set -Eeuo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BAGFILE_DIR="$SCRIPT_DIR/../bagfiles"
-BAGFILE_NAME="group10/_202611301541.02.bag"
+BAGFILE_NAME="group10/_202611301736.24.bag"
 RUN_ALL=false
 OUTPUT_DIR="$SCRIPT_DIR/data"
 PAUSE_RUN_FOR_SCREENSHOT=True
