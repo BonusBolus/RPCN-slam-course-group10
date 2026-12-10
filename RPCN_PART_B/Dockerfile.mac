@@ -1,0 +1,20 @@
+# Mac add-on for exercise B: adds a virtual screen so RViz can be seen in a web browser.
+# Builds on the course image (build that first:  docker build . -t rpcnb)
+#   docker build -f Dockerfile.mac . -t rpcnb-mac
+# Then start with ./run_docker_mac.sh and open http://localhost:6080/vnc.html
+FROM rpcnb
+
+ARG DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y \
+        xvfb x11vnc fluxbox novnc websockify xterm x11-apps imagemagick \
+    && rm -rf /var/lib/apt/lists/*
+
+# Software OpenGL for RViz (no GPU inside Docker on a Mac)
+ENV DISPLAY=:1 \
+    LIBGL_ALWAYS_SOFTWARE=1 \
+    QT_X11_NO_MITSHM=1
+
+COPY start_display.sh /start_display.sh
+RUN chmod +x /start_display.sh
+WORKDIR /home/rpcn
+CMD ["/start_display.sh"]

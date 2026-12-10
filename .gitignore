@@ -6,3 +6,5 @@
 
 # Data folders
 data/
+# Cartographer outputs (maps, pbstreams, trajectory bags) from RPCN_PART_B/scripts
+RPCN_PART_B/results/
